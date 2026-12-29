@@ -1,0 +1,95 @@
+import Foundation
+
+nonisolated enum UnitPreference: String, Codable, CaseIterable, Sendable {
+    case automatic, metric, us, uk
+}
+
+nonisolated enum DistanceSystem: String, Codable, Sendable, Hashable {
+    case metric, us, uk
+
+    static func resolve(_ preference: UnitPreference, locale: Locale = .current) -> DistanceSystem {
+        switch preference {
+        case .metric: return .metric
+        case .us: return .us
+        case .uk: return .uk
+        case .automatic:
+            switch locale.measurementSystem {
+            case .us: return .us
+            case .uk: return .uk
+            default: return .metric
+            }
+        }
+    }
+
+    /// Trigger distances offered in the alarm sheet, in metres, shortest first.
+    var presets: [Double] {
+        switch self {
+        case .metric: [200, 500, 1_000, 2_000, 3_000, 5_000]
+        case .us: [0.1, 0.3, 0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
+        case .uk: [200 * Self.metersPerYard, 500 * Self.metersPerYard] + [0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
+        }
+    }
+
+    /// About 500 m in every system.
+    var defaultPreset: Double { presets[1] }
+
+    static let metersPerMile = 1_609.344
+    static let metersPerYard = 0.9144
+    static let metersPerFoot = 0.3048
+}
+
+nonisolated enum TripText {
+    /// A short distance such as "500 m", "1.2 km", "0.3 mi" or "500 yd".
+    static func distance(_ meters: Double, system: DistanceSystem, locale: Locale = .current) -> String {
+        let value = max(0, meters)
+        let measurement: Measurement<UnitLength>
+        let fraction: Int
+
+        switch system {
+        case .metric:
+            let rounded = (value / 10).rounded() * 10
+            if rounded < 1_000 {
+                measurement = .init(value: rounded, unit: .meters)
+                fraction = 0
+            } else {
+                measurement = .init(value: value / 1_000, unit: .kilometers)
+                fraction = value < 20_000 ? 1 : 0
+            }
+        case .us:
+            let feet = (value / DistanceSystem.metersPerFoot / 50).rounded() * 50
+            if feet < 1_000 {
+                measurement = .init(value: feet, unit: .feet)
+                fraction = 0
+            } else {
+                measurement = .init(value: value / DistanceSystem.metersPerMile, unit: .miles)
+                fraction = value < 32_000 ? 1 : 0
+            }
+        case .uk:
+            let yards = (value / DistanceSystem.metersPerYard / 10).rounded() * 10
+            if yards < 800 {
+                measurement = .init(value: yards, unit: .yards)
+                fraction = 0
+            } else {
+                measurement = .init(value: value / DistanceSystem.metersPerMile, unit: .miles)
+                fraction = value < 32_000 ? 1 : 0
+            }
+        }
+
+        return measurement.formatted(
+            .measurement(
+                width: .abbreviated,
+                usage: .asProvided,
+                numberFormatStyle: .number.precision(.fractionLength(0...fraction))
+            )
+            .locale(locale)
+        )
+    }
+
+    /// A short duration such as "5 min" or "1 hr, 10 min", never less than one minute.
+    static func duration(_ seconds: TimeInterval, locale: Locale = .current) -> String {
+        let minutes = max(1, Int((seconds / 60).rounded()))
+        return Duration.seconds(minutes * 60).formatted(
+            .units(allowed: [.hours, .minutes], width: .abbreviated).locale(locale)
+        )
+    }
+}

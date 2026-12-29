@@ -1,0 +1,41 @@
+import Foundation
+
+/// Storage shared by the app (the only writer) and the widgets (read only).
+nonisolated enum AppGroup {
+    static let identifier = "group.mpsc.destilarm"
+
+    static var defaults: UserDefaults {
+        UserDefaults(suiteName: identifier) ?? .standard
+    }
+}
+
+nonisolated enum AppLink {
+    static let scheme = "destilarm"
+    static let newAlarm = URL(string: "destilarm://new")!
+    static let trip = URL(string: "destilarm://trip")!
+}
+
+/// Stored as a type rather than as English words so Home and Office follow the app's language.
+nonisolated enum PlaceKind: String, Codable, CaseIterable, Sendable, Hashable {
+    case home, office, custom
+
+    var symbolName: String {
+        switch self {
+        case .home: "house.fill"
+        case .office: "building.2.fill"
+        case .custom: "mappin.circle.fill"
+        }
+    }
+
+    /// The name to show for a place. Custom names are the user's own words and are never translated.
+    func title(customName: String) -> String {
+        switch self {
+        case .home:
+            String(localized: "Home", comment: "Name of the saved alarm for where the user lives")
+        case .office:
+            String(localized: "Office", comment: "Name of the saved alarm for where the user works")
+        case .custom:
+            customName
+        }
+    }
+}

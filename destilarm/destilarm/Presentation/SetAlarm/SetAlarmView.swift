@@ -4,20 +4,24 @@ import SwiftUI
 struct SetAlarmView: View {
     @State private var viewModel: SetAlarmViewModel
     @Environment(\.dismiss) private var dismiss
+    private let pro: ProAccess
 
     init(
         draft: AlarmDraft,
         library: AlarmLibrary,
         trips: TripController,
         preferences: AppPreferences,
+        pro: ProAccess,
         onStarted: @escaping () -> Void,
         onSaved: @escaping () -> Void
     ) {
+        self.pro = pro
         _viewModel = State(wrappedValue: SetAlarmViewModel(
             draft: draft,
             library: library,
             trips: trips,
             preferences: preferences,
+            pro: pro,
             onStarted: onStarted,
             onSaved: onSaved
         ))
@@ -64,6 +68,9 @@ struct SetAlarmView: View {
             }
             .safeAreaInset(edge: .bottom) { confirmation }
             .interactiveDismissDisabled(viewModel.isWorking)
+            .navigationDestination(isPresented: $viewModel.isOfferingPro) {
+                ProView(access: pro) { viewModel.proUnlocked() }
+            }
         }
     }
 
@@ -78,15 +85,25 @@ struct SetAlarmView: View {
     private var savingSection: some View {
         Section {
             if viewModel.mode == .instant {
-                Toggle("Save this place", isOn: $viewModel.isSaving.animation())
+                Toggle("Save this place", isOn: Binding(
+                    get: { viewModel.isSaving },
+                    set: { isOn in withAnimation { viewModel.setSaving(isOn) } }
+                ))
                     .accessibilityIdentifier("save-place")
             }
             if viewModel.isSaving {
-                Picker("Save as", selection: $viewModel.kind) {
+                Picker("Save as", selection: Binding(
+                    get: { viewModel.kind },
+                    set: { viewModel.setKind($0) }
+                )) {
                     Text("Home").tag(PlaceKind.home)
                     Text("Office").tag(PlaceKind.office)
-                    Text("Other").tag(PlaceKind.custom)
+                    Group {
+                        if viewModel.otherNeedsPro { Text("Other (Pro)") } else { Text("Other") }
+                    }
+                    .tag(PlaceKind.custom)
                 }
+                .accessibilityIdentifier("save-as")
                 if viewModel.kind == .custom {
                     TextField("Name", text: $viewModel.customName)
                 }

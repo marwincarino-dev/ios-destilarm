@@ -10,11 +10,13 @@ struct RootView: View {
                 library: container.library,
                 trips: container.trips,
                 preferences: container.preferences,
+                pro: container.pro,
                 onSearch: { coordinator.pickPlace(for: .instant) },
                 onAddSaved: { coordinator.pickPlace(for: .save($0)) },
                 onEdit: coordinator.edit,
                 onShowTrip: coordinator.showTrip,
-                onSettings: coordinator.showSettings
+                onSettings: coordinator.showSettings,
+                onShowPro: coordinator.showPro
             )
             .navigationDestination(for: Route.self, destination: destination)
         }
@@ -26,9 +28,12 @@ struct RootView: View {
                     library: container.library,
                     trips: container.trips,
                     preferences: container.preferences,
+                    pro: container.pro,
                     onStarted: coordinator.alarmStarted,
                     onSaved: coordinator.alarmSaved
                 )
+            case .pro:
+                ProSheet(access: container.pro)
             }
         }
         .fullScreenCover(isPresented: isRinging, onDismiss: coordinator.tripEnded) {
@@ -69,7 +74,9 @@ struct RootView: View {
                 preferences: container.preferences,
                 permissions: container.permissions,
                 ringer: container.ringer,
-                trips: container.trips
+                trips: container.trips,
+                pro: container.pro,
+                onShowPro: coordinator.showPro
             )
         }
     }

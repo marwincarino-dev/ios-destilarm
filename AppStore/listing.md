@@ -12,7 +12,7 @@ Limits are in brackets. App Store Connect has the final say on whether the name 
 
 **Category:** Travel. Secondary: Utilities.
 
-**Price:** Free. **Age rating:** 4+.
+**Price:** Free, with one optional in-app purchase. **Age rating:** 4+.
 
 **Description:**
 
@@ -20,20 +20,39 @@ Sleep on the way. TripAlarm wakes you before your stop.
 
 Search for a place or pick it on the map, then choose when to wake: at a distance, a number of minutes before you arrive, or whichever comes first.
 
-- Save Home, Office and other places, and switch them on with one tap.
+- Save Home and Office, and switch them on with one tap.
 - Saved alarms last one trip, then switch themselves off.
 - One-off alarms are deleted once they are done.
-- Start a saved alarm, or a new one, from a Home Screen widget.
 - See the distance and time left on the Lock Screen.
 - A backup alarm is always set, so it still rings if your location is lost in a tunnel.
 - Kilometres or miles, following your region or your own choice.
 
 On iOS 26 and later, the alarm rings even in Silent mode or a Focus. On earlier versions it plays at your media volume while the app is running.
 
+TripAlarm Pro (optional, one payment, no subscription)
+- Save as many other places as you like.
+- Start a saved alarm, or a new one, from a Home Screen widget.
+
+Alarms for any place, a saved Home and a saved Office are free, with no limit on trips.
+
 No account, no ads, no tracking. Your trips stay on your iPhone.
 
 Keep TripAlarm open in the background during a trip, and do not swipe it closed. Using location on a long trip uses more battery. Arrival times are estimates, so allow some extra time.
 
-**App privacy answers:** Data Not Collected. No tracking.
+**App privacy answers:** Data Not Collected. No tracking. Apple handles the purchase, and the app sends us nothing about it.
+
+## In-app purchase: TripAlarm Pro
+
+- **Type:** Non-Consumable
+- **Reference name:** TripAlarm Pro
+- **Product ID:** `mpsc.tripalarm.pro` (must match exactly, and cannot be reused once created)
+- **Price:** $3.99 suggested. Apple sets matching prices in other countries, which you can change.
+- **Family Sharing:** On. It cannot be turned off again later.
+- **Display name (30):** TripAlarm Pro
+- **Description (45):** More saved places and Home Screen widgets
+- **Review screenshot:** `purchase-review.png`
+- **Review notes:** Home > Add another place opens the purchase page. It is also in Settings > Get TripAlarm Pro. It unlocks saved places other than Home and Office, and both Home Screen widgets.
+
+The first in-app purchase has to be submitted together with an app version. Before it can be sold, the Paid Apps Agreement, bank and tax details must be complete in App Store Connect. The Small Business Program lowers Apple's share to 15%, and needs its own application.
 
 **Still needed:** a public support page and a public privacy policy page.

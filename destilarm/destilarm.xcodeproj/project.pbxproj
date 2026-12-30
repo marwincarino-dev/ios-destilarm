@@ -81,6 +81,11 @@
 			path = destilarmShared;
 			sourceTree = "<group>";
 		};
+		7A720C0130E3499500234D85 /* StoreKitTesting */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StoreKitTesting;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -123,6 +128,7 @@
 				7A720B0230E3499500234D85 /* destilarmWidgets */,
 				7A720A1F30E3499500234D85 /* destilarmTests */,
 				7A720A2930E3499500234D85 /* destilarmUITests */,
+				7A720C0130E3499500234D85 /* StoreKitTesting */,
 				7A720A0E30E3499500234D85 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -181,6 +187,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				7A720A1F30E3499500234D85 /* destilarmTests */,
+				7A720C0130E3499500234D85 /* StoreKitTesting */,
 			);
 			name = destilarmTests;
 			packageProductDependencies = (
@@ -204,6 +211,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				7A720A2930E3499500234D85 /* destilarmUITests */,
+				7A720C0130E3499500234D85 /* StoreKitTesting */,
 			);
 			name = destilarmUITests;
 			packageProductDependencies = (

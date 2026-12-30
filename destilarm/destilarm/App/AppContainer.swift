@@ -8,6 +8,7 @@ final class AppContainer {
     let library: AlarmLibrary
     let trips: TripController
     let preferences: AppPreferences
+    let pro: ProAccess
     let permissions: any PermissionProviding
     let ringer: any AlarmRinging
     let places: any PlaceSearching
@@ -35,6 +36,7 @@ final class AppContainer {
         let ringer = Self.makeRinger()
 
         self.preferences = preferences
+        pro = ProAccess(store: Self.makeProStore(), onChange: { WidgetCenter.shared.reloadAllTimelines() })
         self.library = library
         self.permissions = permissions
         self.ringer = ringer
@@ -50,6 +52,16 @@ final class AppContainer {
             permissions: permissions,
             travelTime: MapKitTravelTime()
         )
+    }
+
+    /// Interface tests pass `-proUnlocked` or `-proLocked` to skip the App Store.
+    private static func makeProStore() -> any ProPurchasing {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("-proUnlocked") { return DebugProStore(owned: true) }
+        if arguments.contains("-proLocked") || arguments.contains("-uiTesting") { return DebugProStore(owned: false) }
+        #endif
+        return StoreKitProStore()
     }
 
     private static func makeRinger() -> any AlarmRinging {

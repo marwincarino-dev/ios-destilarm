@@ -15,8 +15,10 @@ final class SetAlarmViewModel {
     var distance: Double
     var usesLeadTime: Bool
     var leadTime: TimeInterval
-    var isSaving: Bool
-    var kind: PlaceKind
+    private(set) var isSaving: Bool
+    private(set) var kind: PlaceKind
+    /// Shows the Pro page inside the alarm sheet.
+    var isOfferingPro = false
     var customName: String
 
     private(set) var isWorking = false
@@ -25,6 +27,7 @@ final class SetAlarmViewModel {
     private let existing: PlaceAlarm?
     private let library: AlarmLibrary
     private let trips: TripController
+    private let pro: ProAccess
     private let onStarted: () -> Void
     private let onSaved: () -> Void
 
@@ -33,11 +36,13 @@ final class SetAlarmViewModel {
         library: AlarmLibrary,
         trips: TripController,
         preferences: AppPreferences,
+        pro: ProAccess,
         onStarted: @escaping () -> Void,
         onSaved: @escaping () -> Void
     ) {
         self.library = library
         self.trips = trips
+        self.pro = pro
         self.onStarted = onStarted
         self.onSaved = onSaved
         system = preferences.system
@@ -98,6 +103,38 @@ final class SetAlarmViewModel {
     var replacesSavedPlace: Bool {
         guard isSaving, kind != .custom else { return false }
         return library.saved.contains { $0.kind == kind && $0.id != existing?.id }
+    }
+
+    var otherNeedsPro: Bool { !pro.canSave(.custom, editing: existing) }
+
+    /// Without Pro, saving uses whichever of Home and Office is free. When both are taken
+    /// it offers Pro, rather than quietly replacing one of them.
+    func setSaving(_ isOn: Bool) {
+        guard isOn, otherNeedsPro else {
+            isSaving = isOn
+            return
+        }
+        let unused = [PlaceKind.home, .office].first { kind in !library.saved.contains { $0.kind == kind } }
+        if let unused {
+            kind = unused
+            isSaving = true
+        } else {
+            isOfferingPro = true
+        }
+    }
+
+    func setKind(_ newKind: PlaceKind) {
+        if pro.canSave(newKind, editing: existing) {
+            kind = newKind
+        } else {
+            isOfferingPro = true
+        }
+    }
+
+    /// Finishes what the user was doing when Pro was offered.
+    func proUnlocked() {
+        isSaving = true
+        kind = .custom
     }
 
     /// Before iOS 26 the alarm plays at media volume, so a low setting could be missed.

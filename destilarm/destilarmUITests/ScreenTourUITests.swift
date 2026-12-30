@@ -14,7 +14,7 @@ final class ScreenTourUITests: XCTestCase {
     func testEveryScreen() throws {
         let extra = ProcessInfo.processInfo.environment["TOUR_ARGS"] ?? ""
         XCUIDevice.shared.location = XCUILocation(location: office)
-        app.launchArguments = ["-uiTesting"] + extra.split(separator: " ").map(String.init)
+        app.launchArguments = ["-uiTesting", "-proUnlocked"] + extra.split(separator: " ").map(String.init)
         app.launch()
         let whereTo = app.buttons["where-to"]
         XCTAssertTrue(whereTo.waitForExistence(timeout: 10))

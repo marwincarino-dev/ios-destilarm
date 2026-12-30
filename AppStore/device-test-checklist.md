@@ -8,6 +8,15 @@ The simulator cannot prove these. Stay awake for the first few trips and set a s
 - [ ] Add both widgets. Switch a saved alarm on and off. Check them with VoiceOver, also on iOS 18.
 - [ ] Refuse location, then alarms. The app should explain how to allow them.
 
+## TripAlarm Pro
+Needs the product in App Store Connect and a Sandbox Apple Account (Settings > Developer on the iPhone).
+- [ ] The purchase page shows the price in your own currency.
+- [ ] Cancel the purchase. Nothing unlocks and no error is shown.
+- [ ] Buy it. "Add another place" opens search, and both widgets unlock.
+- [ ] Delete and reinstall the app, then Restore Purchase.
+- [ ] Open the purchase page in Airplane Mode. It explains the problem and offers Try Again.
+- [ ] Run the app from Xcode and start a trip, then refund the purchase in Debug > StoreKit > Manage Transactions. The alarm still rings, and saved places remain.
+
 ## On a commute
 - [ ] Distance alarm, iPhone locked for the whole trip.
 - [ ] Time alarm. Note how early or late it rang.

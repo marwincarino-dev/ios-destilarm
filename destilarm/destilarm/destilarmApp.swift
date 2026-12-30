@@ -11,13 +11,17 @@ struct destilarmApp: App {
         // Done here, not when a window appears: widget buttons can launch the app without one.
         AlarmIntentBridge.handler = container.trips
         container.trips.activate()
+        container.pro.activate()
         _container = State(initialValue: container)
     }
 
     var body: some Scene {
         WindowGroup {
             RootView(container: container, coordinator: coordinator)
-                .onOpenURL { coordinator.open($0) }
+                .onOpenURL { url in
+                    // Nothing may cover the Stop button of a ringing alarm.
+                    if container.trips.trip?.isRinging != true { coordinator.open(url) }
+                }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active { container.trips.resumeTracking() }
                 }

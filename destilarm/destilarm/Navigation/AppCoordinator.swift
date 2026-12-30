@@ -20,6 +20,7 @@ nonisolated enum Route: Hashable, Sendable {
 
 nonisolated enum SheetRoute: Identifiable, Hashable, Sendable {
     case setAlarm(AlarmDraft)
+    case pro
     var id: Self { self }
 }
 
@@ -32,6 +33,7 @@ final class AppCoordinator {
     /// Where to go once the open sheet has closed. Changing the path while a sheet is
     /// closing leaves the old screens on top of the new one.
     @ObservationIgnored private var pathAfterSheet: [Route]?
+    @ObservationIgnored private var sheetAfterSheet: SheetRoute?
 
     func open(_ url: URL) {
         guard url.scheme == AppLink.scheme else { return }
@@ -40,6 +42,8 @@ final class AppCoordinator {
             go(to: [.search(.instant)])
         case "trip":
             go(to: [.trip])
+        case "pro":
+            showPro()
         default:
             break
         }
@@ -52,11 +56,25 @@ final class AppCoordinator {
     func showTrip() { path = [.trip] }
     func showSettings() { path = [.settings] }
 
+    func showPro() {
+        guard sheet != .pro else { return }
+        if sheet == nil {
+            sheet = .pro
+        } else {
+            sheetAfterSheet = .pro
+            sheet = nil
+        }
+    }
+
     /// Home shows the active trip at the top, so both end there.
     func alarmStarted() { go(to: []) }
     func alarmSaved() { go(to: []) }
 
     func sheetClosed() {
+        if let next = sheetAfterSheet {
+            sheetAfterSheet = nil
+            sheet = next
+        }
         guard let next = pathAfterSheet else { return }
         pathAfterSheet = nil
         show(next)

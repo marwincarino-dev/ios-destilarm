@@ -17,6 +17,7 @@ struct AlarmsEntry: TimelineEntry {
     let date: Date
     let alarms: [AlarmSummary]
     let system: DistanceSystem
+    var isLocked = !AppGroup.defaults.bool(forKey: AppGroup.proKey)
 
     static func current(limit: Int = 3) -> AlarmsEntry {
         AlarmsEntry(date: .now, alarms: Array(AlarmSummary.loadSaved().prefix(limit)), system: storedSystem)
@@ -33,7 +34,8 @@ struct AlarmsEntry: TimelineEntry {
             AlarmSummary(id: UUID(), kind: .home, customName: "", triggerDistance: 500, triggerLeadTime: nil, isOn: false),
             AlarmSummary(id: UUID(), kind: .office, customName: "", triggerDistance: 1_000, triggerLeadTime: 300, isOn: true),
         ],
-        system: .metric
+        system: .metric,
+        isLocked: false
     )
 }
 
@@ -69,7 +71,7 @@ struct SingleAlarmProvider: AppIntentTimelineProvider {
 
     func snapshot(for configuration: ChooseAlarmIntent, in context: Context) async -> AlarmsEntry {
         let entry = entry(for: configuration)
-        return context.isPreview && entry.alarms.isEmpty ? .sample : entry
+        return context.isPreview && (entry.isLocked || entry.alarms.isEmpty) ? .sample : entry
     }
 
     func timeline(for configuration: ChooseAlarmIntent, in context: Context) async -> Timeline<AlarmsEntry> {
@@ -88,7 +90,7 @@ struct SavedAlarmsProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (AlarmsEntry) -> Void) {
         let entry = AlarmsEntry.current()
-        completion(context.isPreview && entry.alarms.isEmpty ? .sample : entry)
+        completion(context.isPreview && (entry.isLocked || entry.alarms.isEmpty) ? .sample : entry)
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<AlarmsEntry>) -> Void) {
@@ -105,11 +107,13 @@ struct SingleAlarmWidget: Widget {
             intent: ChooseAlarmIntent.self,
             provider: SingleAlarmProvider()
         ) { entry in
-            SingleAlarmView(entry: entry)
+            Group {
+                if entry.isLocked { LockedView() } else { SingleAlarmView(entry: entry) }
+            }
                 .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("Saved Alarm")
-        .description("Switch one saved alarm on or off.")
+        .description("Switch one saved alarm on or off. Needs TripAlarm Pro.")
         .supportedFamilies([.systemSmall])
     }
 }
@@ -117,11 +121,13 @@ struct SingleAlarmWidget: Widget {
 struct SavedAlarmsWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "SavedAlarms", provider: SavedAlarmsProvider()) { entry in
-            SavedAlarmsView(entry: entry)
+            Group {
+                if entry.isLocked { LockedView() } else { SavedAlarmsView(entry: entry) }
+            }
                 .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("Saved Alarms")
-        .description("Switch saved alarms on or off, or start a new one.")
+        .description("Switch saved alarms on or off, or start a new one. Needs TripAlarm Pro.")
         .supportedFamilies([.systemMedium])
     }
 }
@@ -223,6 +229,23 @@ private struct SavedAlarmsView: View {
                     .background(Color.brand.opacity(0.15), in: .capsule)
             }
         }
+    }
+}
+
+private struct LockedView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: "lock.fill")
+                .font(.title2)
+                .foregroundStyle(Color.brand)
+                .widgetAccentable()
+                .accessibilityHidden(true)
+            Spacer(minLength: 0)
+            Text("Unlock with Pro").font(.headline)
+            Text("Tap to see what is included").font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .widgetURL(AppLink.pro)
     }
 }
 

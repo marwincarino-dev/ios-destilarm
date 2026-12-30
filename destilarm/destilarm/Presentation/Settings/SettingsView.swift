@@ -61,19 +61,27 @@ struct SettingsView: View {
     @Bindable private var preferences: AppPreferences
     @State private var viewModel: SettingsViewModel
     @Environment(\.scenePhase) private var scenePhase
+    private let pro: ProAccess
+    private let onShowPro: () -> Void
 
     init(
         preferences: AppPreferences,
         permissions: any PermissionProviding,
         ringer: any AlarmRinging,
-        trips: TripController
+        trips: TripController,
+        pro: ProAccess,
+        onShowPro: @escaping () -> Void
     ) {
         self.preferences = preferences
+        self.pro = pro
+        self.onShowPro = onShowPro
         _viewModel = State(wrappedValue: SettingsViewModel(permissions: permissions, ringer: ringer, trips: trips))
     }
 
     var body: some View {
         Form {
+            ProSection(access: pro, onShowPro: onShowPro)
+
             Section("Units") {
                 Picker("Distance", selection: $preferences.units) {
                     Text("Automatic").tag(UnitPreference.automatic)

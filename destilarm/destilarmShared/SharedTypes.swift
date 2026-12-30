@@ -4,6 +4,9 @@ import Foundation
 nonisolated enum AppGroup {
     static let identifier = "group.mpsc.tripalarm"
 
+    /// Whether Pro is unlocked. The app writes it and the widgets read it.
+    static let proKey = "isPro"
+
     static var defaults: UserDefaults {
         UserDefaults(suiteName: identifier) ?? .standard
     }
@@ -13,6 +16,7 @@ nonisolated enum AppLink {
     static let scheme = "tripalarm"
     static let newAlarm = URL(string: "tripalarm://new")!
     static let trip = URL(string: "tripalarm://trip")!
+    static let pro = URL(string: "tripalarm://pro")!
 }
 
 /// Stored as a type rather than as English words so Home and Office follow the app's language.

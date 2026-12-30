@@ -8,23 +8,29 @@ struct HomeView: View {
     private let onEdit: (PlaceAlarm) -> Void
     private let onShowTrip: () -> Void
     private let onSettings: () -> Void
+    private let onShowPro: () -> Void
 
     init(
         library: AlarmLibrary,
         trips: TripController,
         preferences: AppPreferences,
+        pro: ProAccess,
         onSearch: @escaping () -> Void,
         onAddSaved: @escaping (PlaceKind) -> Void,
         onEdit: @escaping (PlaceAlarm) -> Void,
         onShowTrip: @escaping () -> Void,
-        onSettings: @escaping () -> Void
+        onSettings: @escaping () -> Void,
+        onShowPro: @escaping () -> Void
     ) {
-        _viewModel = State(wrappedValue: HomeViewModel(library: library, trips: trips, preferences: preferences))
+        _viewModel = State(wrappedValue: HomeViewModel(
+            library: library, trips: trips, preferences: preferences, pro: pro
+        ))
         self.onSearch = onSearch
         self.onAddSaved = onAddSaved
         self.onEdit = onEdit
         self.onShowTrip = onShowTrip
         self.onSettings = onSettings
+        self.onShowPro = onShowPro
     }
 
     var body: some View {
@@ -74,7 +80,10 @@ struct HomeView: View {
                 ForEach(viewModel.missingKinds, id: \.self) { kind in
                     AddPlaceRow(kind: kind) { onAddSaved(kind) }
                 }
-                AddPlaceRow(kind: .custom) { onAddSaved(.custom) }
+                AddPlaceRow(kind: .custom, needsPro: !viewModel.canAdd(.custom)) {
+                    viewModel.canAdd(.custom) ? onAddSaved(.custom) : onShowPro()
+                }
+                .accessibilityIdentifier("add-place")
             } header: {
                 Text("Saved alarms")
             } footer: {
@@ -137,18 +146,29 @@ private struct SavedAlarmRow: View {
 
 private struct AddPlaceRow: View {
     let kind: PlaceKind
+    var needsPro = false
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Label {
-                switch kind {
-                case .home: Text("Set Home")
-                case .office: Text("Set Office")
-                case .custom: Text("Add another place")
+            HStack {
+                Label {
+                    switch kind {
+                    case .home: Text("Set Home")
+                    case .office: Text("Set Office")
+                    case .custom: Text("Add another place")
+                    }
+                } icon: {
+                    Image(systemName: kind == .custom ? "plus" : kind.symbolName)
                 }
-            } icon: {
-                Image(systemName: kind == .custom ? "plus" : kind.symbolName)
+                if needsPro {
+                    Spacer(minLength: 8)
+                    Text("Pro")
+                        .font(.caption.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.brand.opacity(0.15), in: .capsule)
+                }
             }
         }
         .frame(minHeight: 44)

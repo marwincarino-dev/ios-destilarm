@@ -51,6 +51,17 @@ final class StoreScreenshotTests: XCTestCase {
         sleep(1)
     }
 
+    /// The picture App Review needs for the in-app purchase. It is not shown in the store.
+    func testPurchaseScreenshot() {
+        app.launchArguments = ["-uiTesting"]
+        app.launch()
+        XCTAssertTrue(app.buttons["add-place"].waitForExistence(timeout: 10))
+        app.buttons["add-place"].tap()
+        XCTAssertTrue(app.buttons["pro-buy"].waitForExistence(timeout: 10))
+        sleep(2)
+        capture("purchase review")
+    }
+
     private func pick(_ text: String, from button: XCUIElement, captureAs name: String? = nil) {
         button.tap()
         let field = app.searchFields.firstMatch

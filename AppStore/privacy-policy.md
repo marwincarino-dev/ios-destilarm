@@ -10,6 +10,8 @@ TripAlarm does not collect, sell or share your personal data. It has no account,
 
 **Apple Maps.** Searching for a place, showing a map and estimating travel time use Apple Maps. Those requests go to Apple and are covered by [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
+**Purchases.** TripAlarm Pro is bought through Apple, which handles the payment under its own privacy policy. We do not receive your name, email address or payment details. TripAlarm asks the App Store on your iPhone whether Pro was bought, and remembers the answer on your iPhone. Apple gives us sales reports that do not identify you.
+
 **Permissions.** You can change location, alarm and notification access at any time in the Settings app.
 
 **Contact.** [support email address]

@@ -7,11 +7,13 @@ final class HomeViewModel {
     private let library: AlarmLibrary
     private let trips: TripController
     private let preferences: AppPreferences
+    private let pro: ProAccess
 
-    init(library: AlarmLibrary, trips: TripController, preferences: AppPreferences) {
+    init(library: AlarmLibrary, trips: TripController, preferences: AppPreferences, pro: ProAccess) {
         self.library = library
         self.trips = trips
         self.preferences = preferences
+        self.pro = pro
     }
 
     var alarms: [PlaceAlarm] { library.saved }
@@ -22,6 +24,8 @@ final class HomeViewModel {
     var missingKinds: [PlaceKind] {
         [.home, .office].filter { kind in !library.saved.contains { $0.kind == kind } }
     }
+
+    func canAdd(_ kind: PlaceKind) -> Bool { pro.canSave(kind) }
 
     var problem: StartProblem? {
         get { trips.reportedProblem }

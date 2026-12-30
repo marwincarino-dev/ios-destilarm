@@ -2,7 +2,7 @@ import CoreLocation
 import XCTest
 
 /// Replays commutes on the simulator. Location access must be granted beforehand:
-/// `xcrun simctl privacy <device> grant location mpsc.destilarm`
+/// `xcrun simctl privacy <device> grant location mpsc.tripalarm`
 @MainActor
 final class CommuteUITests: XCTestCase {
     private let destination = CLLocationCoordinate2D(latitude: 14.5547, longitude: 121.0244)
@@ -69,9 +69,9 @@ final class CommuteUITests: XCTestCase {
         app.launch()
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.buttons["Test Alarm"].waitForExistence(timeout: 5) || app.switches["By distance"].exists)
-        app.open(URL(string: "destilarm://new")!)
+        app.open(URL(string: "tripalarm://new")!)
         XCTAssertTrue(app.buttons["Choose on map"].waitForExistence(timeout: 5))
-        app.open(URL(string: "destilarm://trip")!)
+        app.open(URL(string: "tripalarm://trip")!)
         XCTAssertTrue(app.staticTexts["No active alarm"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.buttons["where-to"].waitForExistence(timeout: 5))

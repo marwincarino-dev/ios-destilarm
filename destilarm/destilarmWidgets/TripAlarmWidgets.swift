@@ -3,7 +3,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct DestilarmWidgetBundle: WidgetBundle {
+struct TripAlarmWidgetBundle: WidgetBundle {
     var body: some Widget {
         SingleAlarmWidget()
         SavedAlarmsWidget()

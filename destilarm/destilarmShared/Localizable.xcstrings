@@ -86,13 +86,13 @@
     },
     "Delete" : {},
     "Delete Alarm" : {},
-    "Destilarm" : {
+    "TripAlarm" : {
       "comment" : "The app name. Do not translate.",
       "shouldTranslate" : false
     },
-    "Destilarm is not allowed to ring. Allow alarms or notifications in Settings, then try again." : {},
-    "Destilarm is not allowed to ring. Allow it in Settings first." : {},
-    "Destilarm needs your location to know when you are close. Allow it in Settings, then try again." : {},
+    "TripAlarm is not allowed to ring. Allow alarms or notifications in Settings, then try again." : {},
+    "TripAlarm is not allowed to ring. Allow it in Settings first." : {},
+    "TripAlarm needs your location to know when you are close. Allow it in Settings, then try again." : {},
     "Distance" : {},
     "Distance before" : {
       "comment" : "Picker: how far from the stop to ring."
@@ -208,9 +208,9 @@
     "You are already %@ away, so this alarm would ring at once. Choose a smaller distance or another place." : {
       "comment" : "The value is a distance."
     },
-    "You can lock your phone. Do not swipe Destilarm closed in the app switcher." : {},
+    "You can lock your phone. Do not swipe TripAlarm closed in the app switcher." : {},
     "Your location is not available yet. Move somewhere with a clearer view of the sky and try again." : {},
-    "Your location stays on your iPhone. Destilarm has no account and no server." : {},
+    "Your location stays on your iPhone. TripAlarm has no account and no server." : {},
     "Your volume is low. Turn it up so the alarm can wake you." : {}
   },
   "version" : "1.1"

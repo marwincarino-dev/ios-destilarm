@@ -1,6 +1,6 @@
 # Notes for App Review
 
-Destilarm is an alarm for commuters. It rings before the user reaches a chosen stop. No account is needed.
+TripAlarm is an alarm for commuters. It rings before the user reaches a chosen stop. No account is needed.
 
 **How to test**
 1. Tap "Where to?", search for a place more than 1 km away, and tap Start Alarm. Allow location while using the app, and allow alarms.

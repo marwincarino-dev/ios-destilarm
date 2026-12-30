@@ -38,7 +38,7 @@ struct TripActivityWidget: Widget {
             } compactLeading: {
                 Image(systemName: context.state.isRinging ? "alarm.waves.left.and.right.fill" : "alarm.fill")
                     .foregroundStyle(.orange)
-                    .accessibilityLabel("Destilarm")
+                    .accessibilityLabel("TripAlarm")
             } compactTrailing: {
                 if let distance = context.state.distance, !context.state.isRinging {
                     Text(TripText.distance(distance, system: context.attributes.system))
@@ -49,7 +49,7 @@ struct TripActivityWidget: Widget {
             } minimal: {
                 Image(systemName: "alarm.fill")
                     .foregroundStyle(.orange)
-                    .accessibilityLabel("Destilarm")
+                    .accessibilityLabel("TripAlarm")
             }
             .widgetURL(AppLink.trip)
         }

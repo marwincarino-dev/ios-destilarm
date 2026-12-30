@@ -6,7 +6,7 @@
 	<true/>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.mpsc.destilarm</string>
+		<string>group.mpsc.tripalarm</string>
 	</array>
 </dict>
 </plist>

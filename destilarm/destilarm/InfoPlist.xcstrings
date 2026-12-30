@@ -8,23 +8,24 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destilarm"
+            "value" : "TripAlarm"
           }
         }
       },
       "shouldTranslate" : false
     },
     "CFBundleName" : {
-      "comment" : "Bundle name",
-      "extractionState" : "extracted_with_value",
+      "comment" : "The app name in system screens. Do not translate.",
+      "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "destilarm"
+            "state" : "translated",
+            "value" : "TripAlarm"
           }
         }
-      }
+      },
+      "shouldTranslate" : false
     },
     "NSAlarmKitUsageDescription" : {
       "comment" : "Shown when iOS asks to allow alarms.",
@@ -33,7 +34,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destilarm rings an alarm when you are close to your stop, even in Silent mode or a Focus."
+            "value" : "TripAlarm rings an alarm when you are close to your stop, even in Silent mode or a Focus."
           }
         }
       }
@@ -45,7 +46,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destilarm uses your location during a trip to wake you before your stop. It stays on your iPhone."
+            "value" : "TripAlarm uses your location during a trip to wake you before your stop. It stays on your iPhone."
           }
         }
       }
@@ -57,7 +58,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Destilarm needs your precise location to ring before your stop instead of after it."
+            "value" : "TripAlarm needs your precise location to ring before your stop instead of after it."
           }
         }
       }

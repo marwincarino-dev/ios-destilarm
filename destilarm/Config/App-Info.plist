@@ -6,24 +6,24 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>mpsc.destilarm</string>
+			<string>mpsc.tripalarm</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>destilarm</string>
+				<string>tripalarm</string>
 			</array>
 		</dict>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>Destilarm rings an alarm when you are close to your stop, even in Silent mode or a Focus.</string>
+	<string>TripAlarm rings an alarm when you are close to your stop, even in Silent mode or a Focus.</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>TripAlarm</key>
-		<string>Destilarm needs your precise location to ring before your stop instead of after it.</string>
+		<string>TripAlarm needs your precise location to ring before your stop instead of after it.</string>
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Destilarm uses your location during a trip to wake you before your stop. It stays on your iPhone.</string>
+	<string>TripAlarm uses your location during a trip to wake you before your stop. It stays on your iPhone.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

@@ -2,7 +2,7 @@ import Foundation
 
 /// Storage shared by the app (the only writer) and the widgets (read only).
 nonisolated enum AppGroup {
-    static let identifier = "group.mpsc.destilarm"
+    static let identifier = "group.mpsc.tripalarm"
 
     static var defaults: UserDefaults {
         UserDefaults(suiteName: identifier) ?? .standard
@@ -10,9 +10,9 @@ nonisolated enum AppGroup {
 }
 
 nonisolated enum AppLink {
-    static let scheme = "destilarm"
-    static let newAlarm = URL(string: "destilarm://new")!
-    static let trip = URL(string: "destilarm://trip")!
+    static let scheme = "tripalarm"
+    static let newAlarm = URL(string: "tripalarm://new")!
+    static let trip = URL(string: "tripalarm://trip")!
 }
 
 /// Stored as a type rather than as English words so Home and Office follow the app's language.

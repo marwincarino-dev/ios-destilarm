@@ -38,7 +38,7 @@ struct HomeView: View {
                     .accessibilityHint("Shows the active alarm")
                     .accessibilityIdentifier("trip-card")
                 } footer: {
-                    Text("You can lock your phone. Do not swipe Destilarm closed in the app switcher.")
+                    Text("You can lock your phone. Do not swipe TripAlarm closed in the app switcher.")
                 }
             }
 
@@ -81,7 +81,7 @@ struct HomeView: View {
                 Text("Switch one on when your trip starts. It switches itself off after it rings.")
             }
         }
-        .navigationTitle("Destilarm")
+        .navigationTitle("TripAlarm")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Settings", systemImage: "gearshape", action: onSettings)

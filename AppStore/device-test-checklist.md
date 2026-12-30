@@ -18,4 +18,4 @@ The simulator cannot prove these. Stay awake for the first few trips and set a s
 - [ ] Battery used on a trip of an hour or more.
 - [ ] One full trip on iOS 18, where the alarm plays through the app.
 
-If an alarm rings early, late or not at all, note the time. The iPhone's log (subsystem `mpsc.destilarm`) records why it rang, with distances but no places.
+If an alarm rings early, late or not at all, note the time. The iPhone's log (subsystem `mpsc.tripalarm`) records why it rang, with distances but no places.

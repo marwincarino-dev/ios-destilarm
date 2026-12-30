@@ -108,7 +108,7 @@ struct SettingsView: View {
             } header: {
                 Text("Permissions")
             } footer: {
-                Text("Your location stays on your iPhone. Destilarm has no account and no server.")
+                Text("Your location stays on your iPhone. TripAlarm has no account and no server.")
             }
 
             Section {
@@ -122,7 +122,7 @@ struct SettingsView: View {
             } footer: {
                 VStack(alignment: .leading, spacing: 8) {
                     if viewModel.test == .blocked {
-                        Text("Destilarm is not allowed to ring. Allow it in Settings first.")
+                        Text("TripAlarm is not allowed to ring. Allow it in Settings first.")
                     } else if viewModel.canTest {
                         Text("Rings after 5 seconds. Lock your phone to hear it as you would on a trip.")
                     } else {

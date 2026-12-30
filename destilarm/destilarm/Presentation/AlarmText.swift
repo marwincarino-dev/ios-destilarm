@@ -9,11 +9,11 @@ enum AlarmText {
     static func problem(_ problem: StartProblem, system: DistanceSystem) -> LocalizedStringResource {
         switch problem {
         case .locationDenied:
-            "Destilarm needs your location to know when you are close. Allow it in Settings, then try again."
+            "TripAlarm needs your location to know when you are close. Allow it in Settings, then try again."
         case .preciseLocationOff:
             "Precise Location is off, so the alarm could ring too late. Turn it on in Settings, then try again."
         case .alarmsDenied:
-            "Destilarm is not allowed to ring. Allow alarms or notifications in Settings, then try again."
+            "TripAlarm is not allowed to ring. Allow alarms or notifications in Settings, then try again."
         case .locationUnavailable:
             "Your location is not available yet. Move somewhere with a clearer view of the sky and try again."
         case .alreadyInRange(let distance):

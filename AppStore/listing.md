@@ -1,14 +1,14 @@
 # App Store listing (English)
 
-Limits are in brackets. The name is still to be confirmed: an app called "DistAlarm" already exists.
+Limits are in brackets. App Store Connect has the final say on whether the name is free.
 
-**Name (30):** Destilarm: Commute Alarm
+**Name (30):** TripAlarm: Wake at Your Stop
 
-**Subtitle (30):** Wake up before your stop
+**Subtitle (30):** Location alarm for commuters
 
 **Promotional text (170):** Fall asleep on the bus or train without missing your stop. Pick a place, choose how far or how long before, and rest.
 
-**Keywords (100):** location,gps,sleep,train,bus,station,nap,travel,arrival,wake,distance,transit,reminder,metro
+**Keywords (100):** gps,sleep,train,bus,station,nap,travel,arrival,distance,transit,reminder,metro,subway,commute
 
 **Category:** Travel. Secondary: Utilities.
 
@@ -16,7 +16,7 @@ Limits are in brackets. The name is still to be confirmed: an app called "DistAl
 
 **Description:**
 
-Sleep on the way. Destilarm wakes you before your stop.
+Sleep on the way. TripAlarm wakes you before your stop.
 
 Search for a place or pick it on the map, then choose when to wake: at a distance, a number of minutes before you arrive, or whichever comes first.
 
@@ -32,7 +32,7 @@ On iOS 26 and later, the alarm rings even in Silent mode or a Focus. On earlier 
 
 No account, no ads, no tracking. Your trips stay on your iPhone.
 
-Keep Destilarm open in the background during a trip, and do not swipe it closed. Using location on a long trip uses more battery. Arrival times are estimates, so allow some extra time.
+Keep TripAlarm open in the background during a trip, and do not swipe it closed. Using location on a long trip uses more battery. Arrival times are estimates, so allow some extra time.
 
 **App privacy answers:** Data Not Collected. No tracking.
 

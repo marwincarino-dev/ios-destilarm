@@ -91,7 +91,7 @@ final class WidgetUITests: XCTestCase {
     }
 
     private var widget: XCUIElement {
-        springboard.icons.matching(NSPredicate(format: "label == 'Destilarm' AND value == 'Widget'")).firstMatch
+        springboard.icons.matching(NSPredicate(format: "label == 'TripAlarm' AND value == 'Widget'")).firstMatch
     }
 
     /// Before iOS 26, tests cannot see inside a widget, so this taps where the switch is drawn.
@@ -115,7 +115,7 @@ final class WidgetUITests: XCTestCase {
             .matching(NSPredicate(format: "identifier != 'dewey-search-field'")).firstMatch
         XCTAssertTrue(search.waitForExistence(timeout: 10))
         search.tap()
-        search.typeText("Destilarm")
+        search.typeText("TripAlarm")
         sleep(2)
         capture("Widget search")
         search.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 2.8)).tap()

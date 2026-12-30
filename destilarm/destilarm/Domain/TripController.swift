@@ -10,7 +10,7 @@ final class TripController {
     static let signalTimeout: TimeInterval = 45
 
     /// Distances and times only. Never log where the user is or is going.
-    private static let log = Logger(subsystem: "mpsc.destilarm", category: "trip")
+    private static let log = Logger(subsystem: "mpsc.tripalarm", category: "trip")
 
     private(set) var trip: ActiveTrip?
     private(set) var startingAlarmID: UUID?

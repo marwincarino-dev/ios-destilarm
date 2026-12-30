@@ -38,7 +38,7 @@ nonisolated enum AlarmStore {
         if inMemory {
             configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         } else if let folder = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: AppGroup.identifier) {
-            configuration = ModelConfiguration(schema: schema, url: folder.appending(path: "Destilarm.store"))
+            configuration = ModelConfiguration(schema: schema, url: folder.appending(path: "TripAlarm.store"))
         } else {
             configuration = ModelConfiguration(schema: schema)
         }

@@ -73,7 +73,7 @@ struct TripView: View {
             if trip.isSearchingForSignal, let backup = trip.alarm.backupDate {
                 Label("If your location does not return, the alarm rings at \(backup, format: .dateTime.hour().minute()).", systemImage: "clock.badge.checkmark")
             }
-            Label("You can lock your phone. Do not swipe Destilarm closed in the app switcher.", systemImage: "lock.iphone")
+            Label("You can lock your phone. Do not swipe TripAlarm closed in the app switcher.", systemImage: "lock.iphone")
             LegacyVolumeNote()
         }
         .font(.subheadline)

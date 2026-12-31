@@ -1,0 +1,68 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "The app name under its icon. Do not translate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TripAlarm"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "The app name in system screens. Do not translate.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TripAlarm"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "NSAlarmKitUsageDescription" : {
+      "comment" : "Shown when iOS asks to allow alarms.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TripAlarm rings an alarm when you are close to your stop, even in Silent mode or a Focus."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Shown when iOS asks for location access.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TripAlarm shows your location on the map and, during a trip, wakes you before your stop. It stays on your iPhone."
+          }
+        }
+      }
+    },
+    "TripAlarm" : {
+      "comment" : "Shown when iOS asks to turn on Precise Location for a trip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TripAlarm needs your precise location to ring before your stop instead of after it."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

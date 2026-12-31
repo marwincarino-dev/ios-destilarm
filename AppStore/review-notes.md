@@ -13,7 +13,7 @@ TripAlarm is an alarm for commuters. It rings before the user reaches a chosen s
 - Setting an alarm for any place is free and unlimited. The purchase never affects whether an alarm rings.
 - To see the locked widgets, add one before buying. Tapping it opens the purchase page.
 
-**Background location.** Used only between starting an alarm and stopping it, so the alarm can ring while the iPhone is locked. The app asks for "While Using" access only, shows the system location indicator, and shows a Live Activity with a Cancel button.
+**Location.** Asked for the first time the map is opened, so it can show where the user is. Background location is used only between starting an alarm and stopping it, so the alarm can ring while the iPhone is locked. The app asks for "While Using" access only, shows the system location indicator during a trip, and shows a Live Activity with a Cancel button.
 
 **Background audio.** Used only before iOS 26, where AlarmKit is not available. When the user reaches the stop, the app plays the alarm sound until it is stopped. It never plays silent audio to stay awake.
 

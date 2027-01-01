@@ -26,12 +26,10 @@ final class StoreScreenshotTests: XCTestCase {
         capture("1 Home")
 
         pick("Ayala Station", from: app.buttons["where-to"], captureAs: "2 Search")
-        let byTime = app.switches["by-time"]
-        if !byTime.isHittable { app.swipeUp() }
-        byTime.switches.firstMatch.tap()
-        sleep(2)
         let timeMenu = app.descendants(matching: .any)["time-before"]
-        if timeMenu.exists && timeMenu.frame.maxY > app.buttons["confirm-alarm"].frame.minY {
+        if !timeMenu.isHittable { app.swipeUp() }
+        XCTAssertTrue(timeMenu.waitForExistence(timeout: 5))
+        if timeMenu.frame.maxY > app.buttons["confirm-alarm"].frame.minY {
             app.swipeUp()
             sleep(1)
         }
@@ -46,7 +44,7 @@ final class StoreScreenshotTests: XCTestCase {
             sleep(2)
         }
         card.tap()
-        sleep(4)
+        sleep(12)
         capture("4 Trip")
 
         move(metersAway: 480)

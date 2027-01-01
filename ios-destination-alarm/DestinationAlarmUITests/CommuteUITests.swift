@@ -68,7 +68,7 @@ final class CommuteUITests: XCTestCase {
     func testWidgetLinksReplaceTheOpenScreen() throws {
         app.launch()
         app.buttons["Settings"].tap()
-        XCTAssertTrue(app.buttons["Test Alarm"].waitForExistence(timeout: 5) || app.switches["By distance"].exists)
+        XCTAssertTrue(app.buttons["Test Alarm"].waitForExistence(timeout: 5) || app.switches["By time"].exists)
         app.open(URL(string: "tripalarm://new")!)
         XCTAssertTrue(app.buttons["Choose on map"].waitForExistence(timeout: 5))
         app.open(URL(string: "tripalarm://trip")!)
@@ -121,10 +121,10 @@ final class CommuteUITests: XCTestCase {
         let start = app.buttons["confirm-alarm"]
         XCTAssertTrue(start.waitForExistence(timeout: 10))
         if byTime {
-            let timeSwitch = app.switches["by-time"]
-            if !timeSwitch.isHittable { app.swipeUp() }
-            timeSwitch.switches.firstMatch.tap()
-            app.switches["By distance"].switches.firstMatch.tap()
+            setSwitch("By distance", identifier: "by-distance", on: false)
+        } else {
+            setSwitch("By distance", identifier: "by-distance", on: true)
+            setSwitch("By time", identifier: "by-time", on: false)
         }
         capture("Set alarm")
         move(to: metersAway)
@@ -135,6 +135,15 @@ final class CommuteUITests: XCTestCase {
             XCTAssertTrue(app.buttons["trip-card"].waitForExistence(timeout: 20))
             assertSilent()
         }
+    }
+
+    private func setSwitch(_ label: String, identifier: String, on: Bool) {
+        let toggle = app.switches[identifier].exists ? app.switches[identifier] : app.switches[label]
+        if !toggle.isHittable { app.swipeUp() }
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        let isOn = toggle.value as? String == "1"
+        if isOn != on { toggle.switches.firstMatch.tap() }
+        XCTAssertEqual(toggle.value as? String, on ? "1" : "0")
     }
 
     private func allowAlarmsIfAsked() {

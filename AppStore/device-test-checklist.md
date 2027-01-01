@@ -3,6 +3,7 @@
 The simulator cannot prove these. Stay awake for the first few trips and set a second alarm.
 
 ## At home
+- [ ] First launch shows the short welcome. Get Started and Skip both open Home. Settings > How TripAlarm works opens it again.
 - [ ] Settings > Test Alarm with the iPhone locked: normal, Silent mode, a Focus, and low volume.
 - [ ] The same with headphones connected.
 - [ ] Add both widgets. Switch a saved alarm on and off. Check them with VoiceOver, also on iOS 18.

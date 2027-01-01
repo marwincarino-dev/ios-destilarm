@@ -51,9 +51,9 @@ final class SetAlarmViewModel {
         case .new(let place, let purpose):
             existing = nil
             self.place = place
-            usesDistance = preferences.usesDistance || !preferences.usesLeadTime
+            usesDistance = preferences.usesDistance
             distance = preferences.startingDistance
-            usesLeadTime = preferences.usesLeadTime
+            usesLeadTime = preferences.usesLeadTime || !preferences.usesDistance
             leadTime = preferences.defaultLeadTime
             customName = place.name
             switch purpose {

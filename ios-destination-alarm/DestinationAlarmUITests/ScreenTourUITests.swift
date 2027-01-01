@@ -55,10 +55,13 @@ final class ScreenTourUITests: XCTestCase {
         capture("2 Search")
         suggestion.tap()
         XCTAssertTrue(app.buttons["confirm-alarm"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["move-pin"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["move-pin"].label, "Choose on map")
         sleep(2)
 
         // Correct the pin, then carry on with the same place.
         app.buttons["move-pin"].tap()
+        XCTAssertTrue(app.navigationBars["Choose on map"].waitForExistence(timeout: 10))
         let use = app.buttons["Use This Place"]
         XCTAssertTrue(use.wait(for: \.isEnabled, toEqual: true, timeout: 20))
         XCTAssertTrue(app.buttons["recenter"].waitForExistence(timeout: 5))
@@ -71,12 +74,14 @@ final class ScreenTourUITests: XCTestCase {
         capture("3b Pin moved")
         use.tap()
         XCTAssertTrue(app.buttons["confirm-alarm"].waitForExistence(timeout: 10))
-        for _ in 0..<4 where !app.sliders["distance-slider"].exists || !app.buttons["custom-distance"].exists {
+        let timeChoice = app.descendants(matching: .any)["time-before"]
+        for _ in 0..<4 where !timeChoice.exists {
             app.swipeUp()
             sleep(1)
         }
-        XCTAssertTrue(app.sliders["distance-slider"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["custom-distance"].exists)
+        XCTAssertTrue(timeChoice.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.switches["by-time"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["distance-choice"].exists)
         sleep(2)
         capture("3c After moving")
 
@@ -109,26 +114,26 @@ final class ScreenTourUITests: XCTestCase {
         XCTAssertTrue(whereTo.waitForExistence(timeout: 10))
         XCTAssertFalse(card.exists)
 
-        // The place was kept. Add a time to it.
+        // The place was kept. Add a distance to it.
         app.buttons["saved-alarm"].firstMatch.tap()
         sleep(2)
-        let byTime = app.switches["by-time"]
+        let byDistance = app.switches["by-distance"].exists ? app.switches["by-distance"] : app.switches["By distance"]
         let confirm = app.buttons["confirm-alarm"]
         for _ in 0..<4 {
-            if byTime.exists && byTime.frame.maxY < confirm.frame.minY - 4 { break }
+            if byDistance.exists && byDistance.frame.maxY < confirm.frame.minY - 4 { break }
             app.swipeUp()
             sleep(1)
         }
-        XCTAssertTrue(byTime.waitForExistence(timeout: 10))
-        XCTAssertLessThan(byTime.frame.maxY, confirm.frame.minY)
+        XCTAssertTrue(byDistance.waitForExistence(timeout: 10))
+        XCTAssertLessThan(byDistance.frame.maxY, confirm.frame.minY)
         sleep(1)
-        byTime.switches.firstMatch.tap()
+        byDistance.switches.firstMatch.tap()
         sleep(1)
-        if byTime.value as? String != "1" {
-            byTime.tap()
+        if byDistance.value as? String != "1" {
+            byDistance.tap()
             sleep(1)
         }
-        XCTAssertEqual(byTime.value as? String, "1")
+        XCTAssertEqual(byDistance.value as? String, "1")
         capture("7 Edit alarm")
         app.buttons["confirm-alarm"].tap()
         XCTAssertTrue(whereTo.waitForExistence(timeout: 10))

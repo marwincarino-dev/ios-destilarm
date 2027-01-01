@@ -44,6 +44,7 @@ final class WidgetUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-proLocked"]
         app.launch()
+        finishOnboardingIfNeeded(app)
         XCTAssertTrue(app.buttons["where-to"].waitForExistence(timeout: 10))
         XCUIDevice.shared.press(.home)
         sleep(2)
@@ -75,6 +76,8 @@ final class WidgetUITests: XCTestCase {
         sleep(2)
 
         tapHomeSwitch()
+        let allow = springboard.buttons["Allow"]
+        if allow.waitForExistence(timeout: 8) { allow.tap() }
         sleep(12)
         capture("Started from quit")
         XCUIDevice.shared.press(.home)
@@ -99,6 +102,7 @@ final class WidgetUITests: XCTestCase {
         XCUIDevice.shared.location = XCUILocation(location: home)
         app.launchArguments = ["-proUnlocked"]
         app.launch()
+        finishOnboardingIfNeeded(app)
         XCTAssertTrue(app.buttons["where-to"].waitForExistence(timeout: 10))
         guard app.buttons["Set Home"].exists else { return }
         app.buttons["Set Home"].tap()
@@ -152,6 +156,11 @@ final class WidgetUITests: XCTestCase {
         sleep(2)
         if springboard.buttons["Done"].exists { springboard.buttons["Done"].tap() }
         sleep(2)
+    }
+
+    private func finishOnboardingIfNeeded(_ app: XCUIApplication) {
+        let start = app.buttons["get-started"]
+        if start.waitForExistence(timeout: 2) { start.tap() }
     }
 
     private func capture(_ name: String) {

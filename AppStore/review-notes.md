@@ -3,8 +3,8 @@
 TripAlarm is an alarm for commuters. It rings before the user reaches a chosen stop. No account is needed.
 
 **How to test**
-1. Tap "Where to?", search for a place more than 1 km away, and tap Start Alarm. Allow location while using the app, and allow alarms.
-2. Lock the iPhone and travel towards the place, or simulate a route. The alarm rings at the chosen distance or time.
+1. On first launch, tap Get Started or Skip. Then tap "Where to?", search for a place more than a few kilometres away, and tap Start Alarm. Allow location while using the app, and allow alarms. The privacy policy is in Settings > Privacy Policy.
+2. Lock the iPhone and travel towards the place, or simulate a route. The alarm rings at the chosen time, or at the chosen distance if that is also on.
 3. To hear the alarm without travelling: Settings > Test Alarm. It rings after 5 seconds.
 
 **In-app purchase.** TripAlarm Pro (`mpsc.tripalarm.pro`) is a one-time, non-consumable purchase. It unlocks saved places other than Home and Office, and both Home Screen widgets.

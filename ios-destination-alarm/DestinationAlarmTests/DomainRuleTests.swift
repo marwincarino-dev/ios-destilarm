@@ -157,6 +157,8 @@ struct UnitTests {
         (1_240, .metric, "de_DE", "1,2 km"),
         (482.8, .us, "en_US", "0.3 mi"),
         (90, .us, "en_US", "300 ft"),
+        (45.72, .uk, "en_GB", "50 yd"),
+        (45.72, .us, "en_US", "150 ft"),
         (457.2, .uk, "en_GB", "500 yd"),
         (1_609.344, .uk, "en_GB", "1 mi"),
     ])
@@ -192,12 +194,41 @@ struct UnitTests {
         #expect(AppPreferences(defaults: defaults).units == .us)
     }
 
-    @Test("Custom distances are round values from about 100 m to 1 km", arguments: [DistanceSystem.metric, .us, .uk])
-    func customDistances(system: DistanceSystem) {
-        let choices = system.choiceDistances
-        #expect(choices == choices.sorted())
-        #expect(choices.first! >= 90)
-        #expect(choices.last! <= 1_250)
+    @MainActor
+    @Test("New alarms wake by time, and distance stays off until it is chosen")
+    func defaultTriggers() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let preferences = AppPreferences(defaults: defaults)
+        #expect(preferences.usesLeadTime)
+        #expect(!preferences.usesDistance)
+        #expect(preferences.defaultLeadTime == 5 * 60)
+    }
+
+    @MainActor
+    @Test("Onboarding is unfinished until it is completed, then stays finished")
+    func onboardingFlag() throws {
+        let name = "test-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let preferences = AppPreferences(defaults: defaults)
+        #expect(!preferences.hasFinishedOnboarding)
+        preferences.hasFinishedOnboarding = true
+        #expect(AppPreferences(defaults: defaults).hasFinishedOnboarding)
+    }
+
+    @Test("Metric distances include the short stops and the longer commute")
+    func metricDistanceChoices() {
+        #expect(DistanceSystem.metric.presets == [50, 100, 200, 300, 500, 1_000, 2_000, 3_000])
+    }
+
+    @Test("Distance choices cover a short hop through a longer commute", arguments: [DistanceSystem.metric, .us, .uk])
+    func distanceChoices(system: DistanceSystem) {
+        #expect(system.presets.contains(system.defaultPreset))
+        #expect(system.presets.first! < 100)
+        #expect(system.presets.first! < system.defaultPreset)
+        #expect(system.presets.last! >= 3_000)
     }
 
     @Test("Time choices start at 5 minutes and then step by 10 minutes to 1 hour")

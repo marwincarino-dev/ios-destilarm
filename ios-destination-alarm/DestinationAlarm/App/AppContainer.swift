@@ -28,6 +28,23 @@ final class AppContainer {
             fatalError("Could not open alarm storage: \(error)")
         }
 
+        #if DEBUG
+        if isUITesting {
+            // Keep interface tests on the factory defaults, even after an earlier run changed them.
+            let defaults = AppGroup.defaults
+            defaults.removeObject(forKey: AppPreferences.Key.usesDistance)
+            defaults.removeObject(forKey: AppPreferences.Key.usesLeadTime)
+            defaults.removeObject(forKey: AppPreferences.Key.distance)
+            defaults.removeObject(forKey: AppPreferences.Key.leadTime)
+            // Existing interface tests start on Home. `-showOnboarding` keeps the stored first-run flag.
+            let arguments = ProcessInfo.processInfo.arguments
+            if arguments.contains("-resetOnboarding") {
+                defaults.removeObject(forKey: AppPreferences.Key.onboarding)
+            } else if !arguments.contains("-showOnboarding") {
+                defaults.set(true, forKey: AppPreferences.Key.onboarding)
+            }
+        }
+        #endif
         let preferences = AppPreferences(onUnitsChanged: { WidgetCenter.shared.reloadAllTimelines() })
         let library = AlarmLibrary(
             repository: SwiftDataAlarmRepository(container: modelContainer),

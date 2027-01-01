@@ -21,42 +21,31 @@ nonisolated enum DistanceSystem: String, Codable, Sendable, Hashable {
         }
     }
 
-    /// Distances the default is based on, in metres. The second is about 500 m.
+    /// Distances offered in the alarm sheet, in metres.
     var presets: [Double] {
         switch self {
-        case .metric: [200, 500, 1_000, 2_000, 3_000, 5_000]
-        case .us: [0.1, 0.3, 0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
-        case .uk: [200 * Self.metersPerYard, 500 * Self.metersPerYard] + [0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
+        case .metric: [50, 100, 200, 300, 500, 1_000, 2_000, 3_000]
+        case .us:
+            [150, 300, 600, 900].map { $0 * Self.metersPerFoot }
+                + [0.3, 0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
+        case .uk:
+            [50, 100, 200, 300, 500].map { $0 * Self.metersPerYard }
+                + [0.5, 1, 2, 3].map { $0 * Self.metersPerMile }
         }
     }
 
     /// About 500 m in every system.
-    var defaultPreset: Double { presets[1] }
+    var defaultPreset: Double {
+        presets.min { abs($0 - 500) < abs($1 - 500) } ?? 500
+    }
 
     static let metersPerMile = 1_609.344
     static let metersPerYard = 0.9144
     static let metersPerFoot = 0.3048
-
-    /// Round distances offered after Custom, from about 100 m to 1 km.
-    var choiceDistances: [Double] {
-        switch self {
-        case .metric:
-            stride(from: 100.0, through: 1_000.0, by: 100.0).map { $0 }
-        case .us:
-            ([300, 600, 900].map { $0 * Self.metersPerFoot }
-                + [0.25, 0.5].map { $0 * Self.metersPerMile }).sorted()
-        case .uk:
-            ([200, 400, 600, 800, 1_000].map { $0 * Self.metersPerYard }
-                + [0.5].map { $0 * Self.metersPerMile }).sorted()
-        }
-    }
 }
 
 /// Limits for the alarm sheet and Settings.
 nonisolated enum TriggerLimits {
-    /// City trips are often 500 m to 2 km. A fast train needs about 3 km for a short warning.
-    static let sliderDistance = 0.0...3_000.0
-    static let sliderStep = 50.0
     /// A saved distance from before this range is kept, up to 100 km.
     static let storedDistance = 0.0...100_000.0
     /// 5 min covers a short hop. After that, 10 min steps up to 1 hr are enough for a commute.

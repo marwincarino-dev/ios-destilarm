@@ -63,6 +63,8 @@ struct SettingsView: View {
     @Environment(\.scenePhase) private var scenePhase
     private let pro: ProAccess
     private let onShowPro: () -> Void
+    private let onShowHelp: () -> Void
+    private let onShowPrivacy: () -> Void
 
     init(
         preferences: AppPreferences,
@@ -70,11 +72,15 @@ struct SettingsView: View {
         ringer: any AlarmRinging,
         trips: TripController,
         pro: ProAccess,
-        onShowPro: @escaping () -> Void
+        onShowPro: @escaping () -> Void,
+        onShowHelp: @escaping () -> Void,
+        onShowPrivacy: @escaping () -> Void
     ) {
         self.preferences = preferences
         self.pro = pro
         self.onShowPro = onShowPro
+        self.onShowHelp = onShowHelp
+        self.onShowPrivacy = onShowPrivacy
         _viewModel = State(wrappedValue: SettingsViewModel(permissions: permissions, ringer: ringer, trips: trips))
     }
 
@@ -116,6 +122,13 @@ struct SettingsView: View {
                 Text("Permissions")
             } footer: {
                 Text("Your location stays on your iPhone. TripAlarm has no account and no server.")
+            }
+
+            Section {
+                Button("How TripAlarm works", action: onShowHelp)
+                    .accessibilityIdentifier("how-it-works")
+                Button("Privacy Policy", action: onShowPrivacy)
+                    .accessibilityIdentifier("privacy-policy")
             }
 
             Section {

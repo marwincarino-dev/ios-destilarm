@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct DestinationAlarmApp: App {
     @State private var container: AppContainer
-    @State private var coordinator = AppCoordinator()
+    @State private var coordinator: AppCoordinator
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
@@ -13,6 +13,7 @@ struct DestinationAlarmApp: App {
         container.trips.activate()
         container.pro.activate()
         _container = State(initialValue: container)
+        _coordinator = State(initialValue: AppCoordinator(needsOnboarding: !container.preferences.hasFinishedOnboarding))
     }
 
     var body: some Scene {

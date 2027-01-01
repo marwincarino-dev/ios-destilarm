@@ -127,7 +127,7 @@ struct MapPickerView: View {
         }
         .overlay(alignment: .topTrailing) { recenterButton }
         .safeAreaInset(edge: .bottom) { confirmation }
-        .navigationTitle(isMovingPin ? "Move Pin" : "Choose on map")
+        .navigationTitle("Choose on map")
         .navigationBarTitleDisplayMode(.inline)
         .task { await showUserLocation() }
     }

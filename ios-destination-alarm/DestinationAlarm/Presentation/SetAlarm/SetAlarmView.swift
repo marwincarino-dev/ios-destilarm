@@ -48,9 +48,9 @@ struct SetAlarmView: View {
                     }
                     .buttonStyle(.plain)
                     .listRowInsets(EdgeInsets())
-                    // The labelled button below does the same.
-                    .accessibilityHidden(true)
-                    PlaceHeader(place: viewModel.place) { isMovingPin = true }
+                    .accessibilityLabel("Choose on map")
+                    .accessibilityIdentifier("move-pin")
+                    PlaceHeader(place: viewModel.place)
                 }
                 .disabled(viewModel.isWorking)
 
@@ -196,27 +196,21 @@ struct TriggerSection: View {
     let system: DistanceSystem
     var title: LocalizedStringKey = "Wake me"
 
-    @State private var usesDistanceChoices = false
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Section {
-            distanceToggle
-            if usesDistance {
-                if usesDistanceChoices {
-                    distanceChoices
-                } else {
-                    VStack(alignment: .leading, spacing: 8) {
-                        distanceValue
-                        distanceSlider
-                    }
-                }
-            }
             Toggle("By time", isOn: $usesLeadTime.animation())
                 .accessibilityIdentifier("by-time")
             if usesLeadTime {
                 timeControl
                     .accessibilityIdentifier("time-before")
+            }
+            Toggle("By distance", isOn: $usesDistance.animation())
+                .accessibilityIdentifier("by-distance")
+            if usesDistance {
+                distanceControl
+                    .accessibilityIdentifier("distance-choice")
             }
         } header: {
             Text(title)
@@ -224,80 +218,38 @@ struct TriggerSection: View {
             if usesDistance && usesLeadTime {
                 Text("Whichever comes first rings.")
             } else if !usesDistance && !usesLeadTime {
-                Text("Choose distance, time or both.")
+                Text("Choose time, distance or both.")
             }
         }
-        .onChange(of: usesDistance) { _, isOn in
-            if !isOn { usesDistanceChoices = false }
-        }
-    }
-
-    private var distanceToggle: some View {
-        let modeButton = Button(usesDistanceChoices ? "Slider" : "Custom") {
-            withAnimation { usesDistanceChoices.toggle() }
-        }
-        .buttonStyle(.borderless)
-        .frame(minHeight: 44)
-        .accessibilityIdentifier("custom-distance")
-
-        let distanceSwitch = Toggle("By distance", isOn: $usesDistance.animation())
-            .labelsHidden()
-            .accessibilityLabel("By distance")
-
-        return Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("By distance")
-                        Spacer()
-                        distanceSwitch
-                    }
-                    if usesDistance { modeButton }
-                }
-            } else {
-                HStack(spacing: 12) {
-                    Text("By distance")
-                    Spacer(minLength: 8)
-                    if usesDistance { modeButton }
-                    distanceSwitch
-                }
-            }
-        }
-        .accessibilityElement(children: .contain)
     }
 
     @ViewBuilder
-    private var distanceValue: some View {
+    private var distanceControl: some View {
         if typeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Distance before")
-                Text(TripText.distance(distance, system: system))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+            Menu {
+                ForEach(distanceChoices, id: \.self) { meters in
+                    Button(TripText.distance(meters, system: system)) { distance = meters }
+                }
+            } label: {
+                choiceLabel(
+                    title: "Distance before",
+                    value: TripText.distance(distance, system: system)
+                )
             }
+            .tint(.primary)
         } else {
-            HStack {
-                Text("Distance before")
-                Spacer()
-                Text(TripText.distance(distance, system: system))
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+            Picker("Distance before", selection: $distance) {
+                ForEach(distanceChoices, id: \.self) { meters in
+                    Text(TripText.distance(meters, system: system)).tag(meters)
+                }
             }
         }
     }
 
-    private var distanceChoices: some View {
-        Picker("Distance before", selection: $distance) {
-            ForEach(choiceDistances, id: \.self) { meters in
-                Text(TripText.distance(meters, system: system)).tag(meters)
-            }
-        }
-        .accessibilityIdentifier("distance-choice")
-    }
-
-    private var choiceDistances: [Double] {
-        let choices = system.choiceDistances
-        return choices.contains(distance) ? choices : (choices + [distance]).sorted()
+    /// Presets, plus the current value when it is not one of them.
+    private var distanceChoices: [Double] {
+        let presets = system.presets
+        return presets.contains(distance) ? presets : (presets + [distance]).sorted()
     }
 
     @ViewBuilder
@@ -308,18 +260,7 @@ struct TriggerSection: View {
                     Button(TripText.duration(seconds)) { leadTime = seconds }
                 }
             } label: {
-                HStack(alignment: .firstTextBaseline) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text("Time before")
-                        Text(TripText.duration(leadTime))
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.up.chevron.down")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .foregroundStyle(.primary)
+                choiceLabel(title: "Time before", value: TripText.duration(leadTime))
             }
             .tint(.primary)
         } else {
@@ -337,80 +278,35 @@ struct TriggerSection: View {
             : (TriggerLimits.menuLeadTime + [leadTime]).sorted()
     }
 
-    @ViewBuilder
-    private var distanceSlider: some View {
-        if typeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 6) {
-                Slider(
-                    value: sliderDistance,
-                    in: TriggerLimits.sliderDistance,
-                    step: TriggerLimits.sliderStep
-                ) {
-                    Text("Distance before")
-                }
-                .accessibilityIdentifier("distance-slider")
-                .accessibilityValue(TripText.distance(distance, system: system))
-                HStack {
-                    Text(TripText.distance(0, system: system))
-                    Spacer()
-                    Text(TripText.distance(TriggerLimits.sliderDistance.upperBound, system: system))
-                }
-                .font(.subheadline)
+    private func choiceLabel(title: LocalizedStringKey, value: String) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                Text(value)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            }
-        } else {
-            Slider(
-                value: sliderDistance,
-                in: TriggerLimits.sliderDistance,
-                step: TriggerLimits.sliderStep
-            ) {
-                Text("Distance before")
-            } minimumValueLabel: {
-                Text(TripText.distance(0, system: system))
-            } maximumValueLabel: {
-                Text(TripText.distance(TriggerLimits.sliderDistance.upperBound, system: system))
-            }
-            .accessibilityIdentifier("distance-slider")
-            .accessibilityValue(TripText.distance(distance, system: system))
         }
-    }
-
-    /// The slider stops at 3 km. A longer saved distance stays until the slider moves.
-    private var sliderDistance: Binding<Double> {
-        Binding(
-            get: { min(distance, TriggerLimits.sliderDistance.upperBound) },
-            set: { distance = $0 }
-        )
+        .foregroundStyle(.primary)
     }
 }
 
-/// The button sits beside the name, so the settings below stay in view.
+/// Name and address use the full card width. The map above opens the pin picker.
 private struct PlaceHeader: View {
     let place: Place
-    let onMovePin: () -> Void
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
-            : AnyLayout(HStackLayout(spacing: 12))
-        layout {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(place.name).font(.headline)
-                if !place.detail.isEmpty {
-                    Text(place.detail).font(.subheadline).foregroundStyle(.secondary)
-                }
+        VStack(alignment: .leading, spacing: 2) {
+            Text(place.name).font(.headline)
+            if !place.detail.isEmpty {
+                Text(place.detail).font(.subheadline).foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
-            Button(action: onMovePin) {
-                Text("Move Pin").frame(minHeight: 44).contentShape(.rect)
-            }
-            .buttonStyle(.borderless)
-            .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false)
-            .accessibilityIdentifier("move-pin")
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -102,7 +102,11 @@ private struct TripMap: View {
             latitude: place.coordinate.latitude,
             longitude: place.coordinate.longitude
         )
-        Map(initialPosition: .automatic) {
+        // Time-only alarms have no radius. A tight automatic camera can leave the map blank.
+        let span = max(radius ?? 0, 400) * 3
+        Map(initialPosition: .region(MKCoordinateRegion(
+            center: center, latitudinalMeters: span, longitudinalMeters: span
+        ))) {
             UserAnnotation()
             Marker(place.name, coordinate: center)
             if let radius {

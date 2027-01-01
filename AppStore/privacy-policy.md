@@ -1,6 +1,6 @@
 # TripAlarm privacy policy
 
-Last updated: [date of publication]
+Last updated: 1 January 2027
 
 TripAlarm does not collect, sell or share your personal data. It has no account, no ads, no analytics and no server.
 
@@ -14,4 +14,4 @@ TripAlarm does not collect, sell or share your personal data. It has no account,
 
 **Permissions.** You can change location, alarm and notification access at any time in the Settings app.
 
-**Contact.** [support email address]
+**Contact.** mcarino.dev@gmail.com

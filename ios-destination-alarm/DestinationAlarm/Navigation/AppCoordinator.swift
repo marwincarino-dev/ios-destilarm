@@ -16,6 +16,7 @@ nonisolated enum Route: Hashable, Sendable {
     case map(PickPurpose)
     case trip
     case settings
+    case privacy
 }
 
 nonisolated enum SheetRoute: Identifiable, Hashable, Sendable {
@@ -29,14 +30,27 @@ nonisolated enum SheetRoute: Identifiable, Hashable, Sendable {
 final class AppCoordinator {
     var path: [Route] = []
     var sheet: SheetRoute?
+    /// First launch, until Skip or Get Started.
+    var isOnboarding: Bool
+    /// The same explanation, opened later from Settings.
+    var isShowingOnboardingHelp = false
 
     /// Where to go once the open sheet has closed. Changing the path while a sheet is
     /// closing leaves the old screens on top of the new one.
     @ObservationIgnored private var pathAfterSheet: [Route]?
     @ObservationIgnored private var sheetAfterSheet: SheetRoute?
+    @ObservationIgnored private var pendingURL: URL?
+
+    init(needsOnboarding: Bool = false) {
+        isOnboarding = needsOnboarding
+    }
 
     func open(_ url: URL) {
         guard url.scheme == AppLink.scheme else { return }
+        if isOnboarding {
+            pendingURL = url
+            return
+        }
         switch url.host() {
         case "new":
             go(to: [.search(.instant)])
@@ -49,12 +63,23 @@ final class AppCoordinator {
         }
     }
 
+    func showOnboardingHelp() { isShowingOnboardingHelp = true }
+
+    func finishOnboarding() {
+        isOnboarding = false
+        isShowingOnboardingHelp = false
+        guard let url = pendingURL else { return }
+        pendingURL = nil
+        open(url)
+    }
+
     func pickPlace(for purpose: PickPurpose) { path = [.search(purpose)] }
     func chooseOnMap(for purpose: PickPurpose) { path.append(.map(purpose)) }
     func picked(_ place: Place, for purpose: PickPurpose) { sheet = .setAlarm(.new(place, purpose)) }
     func edit(_ alarm: PlaceAlarm) { sheet = .setAlarm(.edit(alarm)) }
     func showTrip() { path = [.trip] }
     func showSettings() { path = [.settings] }
+    func showPrivacy() { path.append(.privacy) }
 
     func showPro() {
         guard sheet != .pro else { return }

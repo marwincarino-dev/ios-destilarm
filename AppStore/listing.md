@@ -6,19 +6,29 @@ Limits are in brackets. App Store Connect has the final say on whether the name 
 
 **Subtitle (30):** Location alarm for commuters
 
-**Promotional text (170):** Fall asleep on the bus or train without missing your stop. Pick a place, choose how far or how long before, and rest.
+**Promotional text (170):** Fall asleep on the bus or train without missing your stop. Pick a place, choose how many minutes before you arrive, and rest.
 
-**Keywords (100):** gps,sleep,train,bus,station,nap,travel,arrival,distance,transit,reminder,metro,subway,commute
+**Keywords (100):** gps,sleep,train,bus,station,nap,travel,arrival,time,transit,reminder,metro,subway,commute
 
 **Category:** Travel. Secondary: Utilities.
 
 **Price:** Free, with one optional in-app purchase. **Age rating:** 4+.
 
+**Support URL:** https://gist.github.com/marwincarino-dev/d463f2595452f945d47b611f186ec112
+
+**Privacy Policy URL:** https://gist.github.com/marwincarino-dev/0e71dc339c63fe95077e00279bbe5789
+
+**Copyright:** 2027 Marwin Carino
+
+**Screenshots:** `screenshots-6.3/` (1206 × 2622) is the size App Store Connect requires. `screenshots/` (1320 × 2868) is the optional large display. Add both in Media Manager.
+
+**Header and search results images**: `creative-assets/header.png` (3840 × 1646) and `creative-assets/search-results.png` (3840 × 2560). To change them, edit and run `creative-assets/source/render.py`.
+
 **Description:**
 
 Sleep on the way. TripAlarm wakes you before your stop.
 
-Search for a place or pick it on the map, then choose when to wake: at a distance, a number of minutes before you arrive, or whichever comes first.
+Search for a place or choose it on the map, then choose when to wake: a number of minutes before you arrive, a distance, or whichever comes first.
 
 - Save Home and Office, and switch them on with one tap.
 - Saved alarms last one trip, then switch themselves off.
@@ -54,5 +64,3 @@ Keep TripAlarm open in the background during a trip, and do not swipe it closed.
 - **Review notes:** Home > Add another place opens the purchase page. It is also in Settings > Get TripAlarm Pro. It unlocks saved places other than Home and Office, and both Home Screen widgets.
 
 The first in-app purchase has to be submitted together with an app version. Before it can be sold, the Paid Apps Agreement, bank and tax details must be complete in App Store Connect. The Small Business Program lowers Apple's share to 15%, and needs its own application.
-
-**Still needed:** a public support page and a public privacy policy page.

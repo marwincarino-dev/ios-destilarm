@@ -39,6 +39,12 @@ struct RootView: View {
                 ProSheet(access: container.pro)
             }
         }
+        .fullScreenCover(isPresented: isOnboarding) {
+            OnboardingView(mode: .firstRun, onFinished: finishOnboarding)
+        }
+        .fullScreenCover(isPresented: $coordinator.isShowingOnboardingHelp) {
+            OnboardingView(mode: .help, onFinished: coordinator.finishOnboarding)
+        }
         .fullScreenCover(isPresented: isRinging, onDismiss: coordinator.tripEnded) {
             RingingView(trips: container.trips)
         }
@@ -51,12 +57,25 @@ struct RootView: View {
         }
     }
 
+    /// A ringing alarm must stay reachable, so onboarding waits until it is stopped.
+    private var isOnboarding: Binding<Bool> {
+        Binding(
+            get: { coordinator.isOnboarding && container.trips.trip?.isRinging != true },
+            set: { _ in }
+        )
+    }
+
     private var isRinging: Binding<Bool> {
         Binding(
             // An open sheet would block the alarm screen, so wait for it to close.
             get: { container.trips.trip?.isRinging == true && coordinator.sheet == nil },
             set: { _ in }
         )
+    }
+
+    private func finishOnboarding() {
+        container.preferences.hasFinishedOnboarding = true
+        coordinator.finishOnboarding()
     }
 
     @ViewBuilder
@@ -83,8 +102,12 @@ struct RootView: View {
                 ringer: container.ringer,
                 trips: container.trips,
                 pro: container.pro,
-                onShowPro: coordinator.showPro
+                onShowPro: coordinator.showPro,
+                onShowHelp: coordinator.showOnboardingHelp,
+                onShowPrivacy: coordinator.showPrivacy
             )
+        case .privacy:
+            PrivacyPolicyView()
         }
     }
 }
